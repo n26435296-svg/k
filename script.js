@@ -55,9 +55,9 @@
 
   // Rows are [months, old price, price].
   const PREMIUM_ROWS = [
-    [3, 164690, 159690],
-    [6, 219690, 214690],
-    [12, 398390, 393390],
+    [3, Telegram Premium sotuvi vaqtincha to'xtatilgan — tez orada qaytadi, 159690],
+    [6, Telegram Premium sotuvi vaqtincha to'xtatilgan — tez orada qaytadi, 214690],
+    [12, Telegram Premium sotuvi vaqtincha to'xtatilgan — tez orada qaytadi, 393390],
   ];
 
   // Rows are [GOLD amount, price].
