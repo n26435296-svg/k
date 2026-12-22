@@ -55,9 +55,9 @@
 
   // Rows are [months, old price, price].
   const PREMIUM_ROWS = [
-    [3, , 159690],
-    [6, , 214690],
-    [12, , 393390],
+    [3, , 164000],
+    [6, , 220000],
+    [12, ,403000],
   ];
 
   // Rows are [GOLD amount, price].
