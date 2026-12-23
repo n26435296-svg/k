@@ -1474,3 +1474,157 @@ section[id] {
 .cta-band .btn:hover .icon {
   transform: rotate(-12deg) scale(1.1);
 }
+
+/* 13. Snow toggle and New Year countdown ---------------------------------- */
+/* The snow canvas itself is created and styled by script.js (it sits above
+   the page and never takes clicks). */
+.snow-toggle {
+  display: none;
+}
+
+.js .snow-toggle {
+  display: inline-grid;
+}
+
+.js .snow-toggle[hidden] {
+  display: none;
+}
+
+.snow-toggle[aria-pressed="true"] {
+  background: var(--color-accent-soft);
+  border-color: var(--color-accent);
+  color: var(--color-accent);
+}
+
+.snow-toggle[aria-pressed="false"] use {
+  opacity: 0.6;
+}
+
+.snow-toggle__slash {
+  display: none;
+  stroke-width: 2.2;
+}
+
+.snow-toggle[aria-pressed="false"] .snow-toggle__slash {
+  display: inline;
+}
+
+/* On very narrow phones five controls share the header, so they get a little smaller */
+@media (max-width: 23rem) {
+  .site-header__tools {
+    gap: var(--space-1);
+  }
+
+  .lang-switch button {
+    min-width: 2rem;
+    padding-inline: var(--space-1);
+  }
+
+  .icon-btn {
+    width: 2.5rem;
+    height: 2.5rem;
+  }
+
+  .help-link {
+    min-width: 2.5rem;
+    height: 2.5rem;
+  }
+}
+
+.newyear {
+  padding-top: 0;
+}
+
+.newyear__panel {
+  display: grid;
+  gap: var(--space-5);
+  padding: var(--space-4);
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-sm);
+}
+
+.newyear__copy h2 {
+  font-size: clamp(1.75rem, 4.5vw, 2.5rem);
+}
+
+.newyear__copy .btn {
+  margin-top: var(--space-5);
+}
+
+/* Without JavaScript there is nothing to count, so the clock stays hidden */
+.newyear__clock {
+  display: none;
+}
+
+.js .newyear__clock {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: var(--space-2);
+}
+
+.js .newyear__clock[hidden] {
+  display: none;
+}
+
+.newyear__unit {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: var(--space-3) var(--space-1);
+  background: var(--color-surface-2);
+  border-radius: var(--radius-md);
+  text-align: center;
+}
+
+.newyear__value {
+  font-family: var(--font-body);
+  font-size: clamp(1.9rem, 8.5vw, 3.4rem);
+  font-weight: 600;
+  line-height: 1;
+  letter-spacing: -0.02em;
+  font-variant-numeric: tabular-nums;
+}
+
+.newyear__value--accent {
+  color: var(--color-accent);
+}
+
+.newyear__label {
+  margin-top: var(--space-2);
+  font-size: 0.75rem;
+  font-weight: 500;
+  color: var(--color-text-muted);
+}
+
+/* On New Year's Day the clock gives way to a greeting */
+.newyear.is-done .newyear__panel {
+  text-align: center;
+}
+
+.newyear.is-done .newyear__copy .eyebrow {
+  justify-content: center;
+}
+
+@media (min-width: 48rem) {
+  .newyear__panel {
+    grid-template-columns: 1fr 1fr;
+    align-items: center;
+    gap: var(--space-7);
+    padding: var(--space-7);
+  }
+
+  .newyear.is-done .newyear__panel {
+    grid-template-columns: 1fr;
+  }
+
+  .newyear__unit {
+    padding-block: var(--space-5);
+  }
+
+  .newyear__label {
+    font-size: 0.85rem;
+  }
+}
