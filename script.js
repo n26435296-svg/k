@@ -56,9 +56,9 @@
 
   // Rows are [months, old price, price].
   const PREMIUM_ROWS = [
-    [3, 164690, 164000],
-    [6, 219690, 220000],
-    [12, 398390, 403000],
+    [3, 164690, 159690],
+    [6, 219690, 214690],
+    [12, 398390, 393390],
   ];
 
   // Rows are [GOLD amount, price].
@@ -131,6 +131,9 @@
       "nav.menu": "Menyu",
       "nav.home": "Bosh sahifa",
       "nav.services": "Xizmatlar",
+      "nav.cabinet": "Kabinet",
+      "meta.cabinet.title": "Shaxsiy kabinet — N.stars",
+      "meta.cabinet.description": "Buyurtmalaringiz, balansingiz va do'st bonuslari.",
       "nav.faq": "FAQ",
       "cta.order": "Buyurtma berish",
       "theme.toggle": "To'q rejim",
@@ -242,6 +245,9 @@
       "nav.menu": "Menu",
       "nav.home": "Home",
       "nav.services": "Services",
+      "nav.cabinet": "Account",
+      "meta.cabinet.title": "My account — N.stars",
+      "meta.cabinet.description": "Your orders, balance and friend bonuses.",
       "nav.faq": "FAQ",
       "cta.order": "Order now",
       "theme.toggle": "Dark mode",
@@ -353,6 +359,9 @@
       "nav.menu": "Меню",
       "nav.home": "Главная",
       "nav.services": "Услуги",
+      "nav.cabinet": "Кабинет",
+      "meta.cabinet.title": "Личный кабинет — N.stars",
+      "meta.cabinet.description": "Ваши заказы, баланс и бонусы за друзей.",
       "nav.faq": "FAQ",
       "cta.order": "Заказать",
       "theme.toggle": "Тёмная тема",
