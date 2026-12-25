@@ -32,8 +32,8 @@
       byBalance: "balansdan", byTg: "Telegram orqali", k_topup: "Balans to'ldirildi", k_order: "Buyurtma", k_refund: "Qaytarildi", k_referral: "Do'st bonusi", request: "To'ldirish so'rovi",
       admin: "Admin paneli", adminTopups: "Tasdiqlash kutayotgan to'ldirishlar", adminOrders: "Kutilayotgan buyurtmalar",
       approve: "Tasdiqlash", reject: "Rad etish", complete: "Bajarildi", cancel: "Bekor qilish", sure: "Ishonchingiz komilmi?",
-      buy: "Buyurtma", recipient: "Telegram username yoki Standoff ID", pay: "Balansdan to'lash", viaTg: "Telegram orqali to'lash", close: "Yopish",
-      low: "Balans yetarli emas.", needRecipient: "Kimga yuborilishini yozing.", ordered: "Buyurtma №{id} qabul qilindi. Endi Telegramga xabar yuboring.",
+      buy: "Buyurtma", userLabel: "Telegram username", userBad: "Username noto'g'ri. Telegram username'ni yozing (masalan: @ali_2000), nik emas.", idLabel: "Standoff 2 ID (faqat raqam)", idBad: "Standoff 2 ID'ni yozing: faqat raqamlar (kamida 5 ta), nik emas.", pay: "Balansdan to'lash", viaTg: "Telegram orqali to'lash", close: "Yopish",
+      low: "Balans yetarli emas.", ordered: "Buyurtma №{id} qabul qilindi. Endi Telegramga xabar yuboring.",
       orderMsg: "Assalomu alaykum! Buyurtma №{id}\nMahsulot: {name}\nNarxi: {price}\nKimga: {to}\nTo'lov: {how}\nAkkaunt: {email}",
       howPaid: "balansdan to'landi", howTg: "hali to'lanmagan",
       e_not_enough: "Balans yetarli emas.", e_bad_amount: "Summa 5 000 dan 10 000 000 so'mgacha bo'lishi kerak.",
@@ -60,8 +60,8 @@
       byBalance: "from balance", byTg: "via Telegram", k_topup: "Top-up", k_order: "Order", k_refund: "Refund", k_referral: "Friend bonus", request: "Top-up request",
       admin: "Admin panel", adminTopups: "Top-ups awaiting approval", adminOrders: "Pending orders",
       approve: "Approve", reject: "Reject", complete: "Done", cancel: "Cancel order", sure: "Are you sure?",
-      buy: "Order", recipient: "Telegram username or Standoff ID", pay: "Pay from balance", viaTg: "Pay via Telegram", close: "Close",
-      low: "Not enough balance.", needRecipient: "Enter who should receive it.", ordered: "Order #{id} received. Now send the message in Telegram.",
+      buy: "Order", userLabel: "Telegram username", userBad: "Invalid username. Enter your Telegram username (e.g. @ali_2000), not your nickname.", idLabel: "Standoff 2 ID (digits only)", idBad: "Enter your Standoff 2 ID: digits only (at least 5), not your nickname.", pay: "Pay from balance", viaTg: "Pay via Telegram", close: "Close",
+      low: "Not enough balance.", ordered: "Order #{id} received. Now send the message in Telegram.",
       orderMsg: "Hello! Order #{id}\nProduct: {name}\nPrice: {price}\nFor: {to}\nPayment: {how}\nAccount: {email}",
       howPaid: "paid from balance", howTg: "not paid yet",
       e_not_enough: "Not enough balance.", e_bad_amount: "The amount must be between 5 000 and 10 000 000 so'm.",
@@ -88,8 +88,8 @@
       byBalance: "с баланса", byTg: "через Telegram", k_topup: "Пополнение", k_order: "Заказ", k_refund: "Возврат", k_referral: "Бонус за друга", request: "Заявка на пополнение",
       admin: "Панель администратора", adminTopups: "Пополнения на подтверждение", adminOrders: "Ожидающие заказы",
       approve: "Подтвердить", reject: "Отклонить", complete: "Выполнен", cancel: "Отменить", sure: "Вы уверены?",
-      buy: "Заказ", recipient: "Telegram username или Standoff ID", pay: "Оплатить с баланса", viaTg: "Оплатить через Telegram", close: "Закрыть",
-      low: "Недостаточно средств.", needRecipient: "Укажите получателя.", ordered: "Заказ №{id} принят. Теперь отправьте сообщение в Telegram.",
+      buy: "Заказ", userLabel: "Telegram username", userBad: "Неверный username. Введите Telegram username (например: @ali_2000), а не ник.", idLabel: "Standoff 2 ID (только цифры)", idBad: "Введите Standoff 2 ID: только цифры (минимум 5), а не ник.", pay: "Оплатить с баланса", viaTg: "Оплатить через Telegram", close: "Закрыть",
+      low: "Недостаточно средств.", ordered: "Заказ №{id} принят. Теперь отправьте сообщение в Telegram.",
       orderMsg: "Здравствуйте! Заказ №{id}\nТовар: {name}\nЦена: {price}\nКому: {to}\nОплата: {how}\nАккаунт: {email}",
       howPaid: "оплачено с баланса", howTg: "ещё не оплачено",
       e_not_enough: "Недостаточно средств.", e_bad_amount: "Сумма должна быть от 5 000 до 10 000 000 сум.",
@@ -392,8 +392,31 @@
     return undefined;
   }
 
+  /* One field per service: Telegram username, or a digits-only Standoff 2 ID */
+  function recipientField(productId) {
+    const game = productId.startsWith("standoff-");
+    const input = el("input", {
+      name: game ? "standoff-id" : "username", type: "text", autocomplete: "off", spellcheck: "false", autocapitalize: "off",
+      inputmode: game ? "numeric" : "text", maxlength: game ? "15" : "64", placeholder: game ? "123456789" : "@username",
+    });
+    if (game) input.addEventListener("input", () => { input.value = input.value.replace(/\D/g, ""); });
+    return {
+      input,
+      node: el("label", { class: "cab-field" }, el("span", {}, t(game ? "idLabel" : "userLabel")), input),
+      // returns the cleaned value, or "" after telling the customer what is wrong
+      read(out) {
+        const raw = input.value.trim();
+        const name = raw.replace(/^(https?:\/\/)?t\.me\//i, "").replace(/^@/, "");
+        const ok = game ? /^\d{5,15}$/.test(raw) : /^[A-Za-z][A-Za-z0-9_]{3,31}$/.test(name);
+        out.textContent = ok ? "" : t(game ? "idBad" : "userBad");
+        if (!ok) input.focus();
+        return ok ? (game ? raw : `@${name}`) : "";
+      },
+    };
+  }
+
   /* Order window on the services page ------------------------------------ */
-  function openOrder(cardNode, guestUrl) {
+  function openWindow(cardNode) {
     const productId = cardNode.dataset.product;
     const name = cardNode.querySelector(".product-card__name").textContent.trim();
     const tag = cardNode.querySelector(".product-card__tag").textContent.trim();
@@ -405,17 +428,40 @@
     dialog.addEventListener("close", () => dialog.remove());
     document.body.append(dialog);
     dialog.showModal();
+    return { productId, body, out };
+  }
+
+  // visitors without an account: ask here, then open Telegram with the value filled in
+  function openGuestOrder(cardNode, guestUrl) {
+    const { productId, body, out } = openWindow(cardNode);
+    const field = recipientField(productId);
+    const go = link(guestUrl, t("openTg"));
+    go.addEventListener("click", (event) => {
+      const to = field.read(out);
+      if (!to) { event.preventDefault(); return; }
+      const url = new URL(guestUrl);
+      // the prepared message ends with "Telegram username: @" or "Standoff 2 ID: "
+      url.searchParams.set("text", url.searchParams.get("text") + to.replace(/^@/, ""));
+      go.href = url.href.replace(/\+/g, "%20");
+    });
+    field.input.addEventListener("keydown", (event) => { if (event.key === "Enter") { event.preventDefault(); go.click(); } });
+    body.replaceChildren(field.node, el("div", { class: "cab-actions" }, go));
+    field.input.focus();
+  }
+
+  function openOrder(cardNode, guestUrl) {
+    const { productId, body, out } = openWindow(cardNode);
 
     Promise.all([
       authed(`/rest/v1/profiles?id=eq.${session.id}&select=*`),
       authed(`/rest/v1/products?id=eq.${encodeURIComponent(productId)}&select=*`),
     ]).then(([[me], [item]]) => {
       if (!me || !item) throw new Error("missing");
-      const input = el("input", { name: "recipient", maxlength: "64", autocomplete: "off" });
+      const field = recipientField(productId);
       const buttons = [];
       const order = (pay) => (event) => {
-        const to = input.value.trim();
-        if (!to) { out.textContent = t("needRecipient"); input.focus(); return; }
+        const to = field.read(out);
+        if (!to) return;
         const button = event.currentTarget;
         buttons.forEach((b) => { b.disabled = true; });
         run(button, out, async () => {
@@ -429,7 +475,7 @@
       buttons.push(pay, viaTg);
       body.replaceChildren(
         el("p", {}, `${money(item.price)} · ${t("balance")}: ${money(me.balance)}`),
-        el("label", { class: "cab-field" }, el("span", {}, t("recipient")), input),
+        field.node,
         me.balance < item.price ? el("p", { class: "cab-muted" }, t("low")) : "",
         el("div", { class: "cab-actions" }, pay, viaTg));
     }).catch((error) => {
@@ -445,11 +491,12 @@
 
     root = document.querySelector("[data-cabinet]");
     document.addEventListener("click", (event) => {
-      if (!READY || !session || !window.HTMLDialogElement) return; // guests keep the direct Telegram link
+      if (!window.HTMLDialogElement) return; // very old browsers keep the direct Telegram link
       const anchor = event.target.closest(".product-card a.btn");
       if (!anchor) return;
       event.preventDefault();
-      openOrder(anchor.closest(".product-card"), anchor.href);
+      const open = READY && session ? openOrder : openGuestOrder;
+      open(anchor.closest(".product-card"), anchor.href);
     });
     new MutationObserver(() => render()).observe(document.documentElement, { attributes: true, attributeFilter: ["lang"] });
     render();

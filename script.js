@@ -658,7 +658,7 @@
     if (product.image) {
       return `<img src="${escapeHtml(product.image)}" alt="${escapeHtml(name)}" width="96" height="96" loading="lazy">`;
     }
-    return productGlyph(product);
+    return window.NSTARS_ART ? window.NSTARS_ART.render(product) : productGlyph(product);
   }
 
   function renderCard(product) {
@@ -672,7 +672,7 @@
 
     return `
       <article class="product-card" data-product="${product.id}">
-        <div class="product-card__media">${renderMedia(product, name)}</div>
+        <div class="product-card__media product-card__media--${product.category}">${renderMedia(product, name)}</div>
         <div class="product-card__body">
           <div class="product-card__meta">
             <p class="product-card__tag">${escapeHtml(t(`filter.${product.category}`))}</p>
@@ -695,6 +695,7 @@
       const items = PRODUCTS.filter((product) => product.category === grid.dataset.grid);
       grid.innerHTML = items.map(renderCard).join("");
     });
+    if (window.NSTARS_ART) window.NSTARS_ART.watch();
     updateCount();
   }
 
